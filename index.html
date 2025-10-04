@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Project Update</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Arial; display:flex;align-items:center;justify-content:center;
+           height:100vh; margin:0; background:#f6f8fb; color:#222; }
+    .card { text-align:center; padding:24px; border-radius:12px; box-shadow:0 6px 18px rgba(20,30,50,0.08);
+           max-width:520px; }
+    h1{margin:0 0 8px;font-size:20px}
+    p{margin:6px 0 12px;color:#555}
+    .surprise{ display:none; margin-top:12px; }
+    .confetti {display:none; margin-top:8px;}
+    button{ padding:10px 14px; border-radius:8px; border:none; background:#0b76ef;color:white; cursor:pointer;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>System Update — 10/05/2025</h1>
+    <p>Please review the latest logs & release notes below.</p>
+    <button id="reveal">Open release notes</button>
+
+    <div class="surprise" id="surprise">
+      <h2>🎉 Happy Birthday, Yan Yan! 🎂</h2>
+      <p>Wishing you the best day — go celebrate! ❤️</p>
+      <audio id="song" controls>
+        <source src="HAPPY_BIRTHDAY_MP3_URL" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <canvas class="confetti" id="confetti" width="400" height="160"></canvas>
+  </div>
+
+  <script>
+    const btn = document.getElementById('reveal');
+    const surprise = document.getElementById('surprise');
+    const confetti = document.getElementById('confetti');
+    btn.addEventListener('click', () => {
+      btn.style.display = 'none';
+      surprise.style.display = 'block';
+      confetti.style.display = 'block';
+      // small confetti
+      const ctx = confetti.getContext('2d');
+      for (let i=0;i<80;i++){
+        ctx.fillStyle = ['#FF5A5F','#7BDCB5','#00A699','#FCB0B3','#FFD166'][i%5];
+        ctx.fillRect(Math.random()*400, Math.random()*160, 6, 10);
+      }
+      // auto play audio if allowed
+      const song = document.getElementById('song');
+      song.play().catch(()=>{/* browsers block autoplay; user can press play */});
+    });
+  </script>
+</body>
+</html>
